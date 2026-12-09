@@ -1,11 +1,12 @@
-<<<<<<< HEAD
-# AcademiaHub — Academy Management System (browser-based demo)
+# AcademiaHub — Unified Public Website & Management Demo
 
-HTML + Tailwind CSS (CDN) + vanilla JavaScript ES modules. All academy demo data, including teacher-subject salaries, finalized monthly payroll and payment history, is stored in browser localStorage. This demo does not require a database or backend API.
+AcademiaHub is one application with a public-facing website and a role-protected management workspace. Visitors can browse the public pages without signing in; the Login button opens the integrated demo sign-in, and successful sign-in routes to the user's role-specific dashboard. Both interfaces use HTML, Tailwind CSS via CDN, and vanilla JavaScript ES modules. All demo data is browser-local; no backend or database is required.
 
 ## Run locally
-Serve this folder with any static HTTP server (for example, the VS Code Live Server extension) and open its `index.html` URL. No Node.js, `server.mjs`, SQLite installation or database setup is needed. Data is saved in localStorage for the browser and site origin being used; clearing site data or switching browsers/origins resets or separates the demo data.
-An internet connection is needed for the Tailwind and Font Awesome CDNs.
+Serve this folder with any static HTTP server (for example, the VS Code Live Server extension) and open `index.html`. The old `portal.html` URL redirects to the integrated sign-in page for compatibility. No Node.js, `server.mjs`, SQLite installation, or database setup is needed. Demo data is saved in localStorage for the browser and site origin being used; clearing site data or switching browsers/origins resets or separates the demo data.
+An internet connection is needed for the Tailwind and Font Awesome CDNs and the demonstration photography.
+
+The public website provides Home, About Us, Our Services, Courses & Programs, Admissions, Online Registration, Student Services, Announcements & News, Gallery, Contact Us, and FAQs. Forms, filters, navigation, and gallery previews work in the browser without a backend.
 
 ## Demo credentials
 | Role | Username | Password | Access |
@@ -14,8 +15,10 @@ An internet connection is needed for the Tailwind and Font Awesome CDNs.
 | Teacher | `teacher` | `teacher123` | Dr. Sohail Ahmad (TCH-001): assigned subjects/students/attendance/salary/schedule |
 | Receptionist | `reception` | `reception123` | Register students, receive fees, payment history, receipts |
 
-## Structure
-`index.html` · `style/style.css` · `js/` → `app` (login/menus) · `data` (collections, migrations, derived values, backup) · `auth` (demo roles) · `storage` · `ui` (modal/toast/CSV/helpers) · `dashboard` · `students` · `teachers` · `courses` (class/subject catalog) · `attendance` · `fees` · `salaries` · `reports` · `settings`
+## Roles and structure
+The existing demo roles and permissions are retained: Admin (full access), Teacher (assigned classes, attendance, and own salary), and Receptionist (student records and fee collection). Sidebar menus and management hash routes are restricted using the existing client-side permission checks. This is a demonstration guard, not production authentication; real security requires server-side authorization.
+
+`index.html` / `style/public-site.css` / `js/public-site.js` → public pages, integrated login, and routing · `style/style.css` / `js/app.js` → management shell and role menus · `js/data.js` (collections, migrations, derived values, backup) · `js/auth.js` (demo roles) · `js/storage.js` · `js/ui.js` · management pages: `dashboard`, `students`, `teachers`, `courses`, `attendance`, `fees`, `salaries`, `reports`, `settings` · `portal.html` → compatibility redirect to `index.html#login`
 
 ## How the data works
 - Admission records student details, an academic level (Matric, Inter, or BS), one matching class or BS course/semester selection, and one or more active subjects assigned to that selection. The fee preview lists each subject and configured monthly fee, then applies a fixed-amount or percentage concession and shows the net monthly amount.
@@ -30,7 +33,4 @@ An internet connection is needed for the Tailwind and Font Awesome CDNs.
 - Settings → Backup / Restore (JSON) and Reset demo data (admin only).
 
 ## ⚠️ Demo data note
-Teacher data, salaries, payments, and permissions are demo-only and stored in localStorage. Browser storage is not a secure financial system and is scoped to the current browser and origin. Do not enter real personal data or use this demo as a production payroll system.
-=======
-# AcademiaHub
->>>>>>> d40e307272df5591d80dae437a554ac25ae0c904
+Teacher data, salaries, payments, and permissions are demo-only and stored in localStorage. Public-site registration, contact, and service forms also store submissions locally for demonstration. Browser storage is not a secure system and is scoped to the current browser and origin. Use dummy data only; do not enter real personal, student, or financial information.
