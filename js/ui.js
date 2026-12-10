@@ -43,9 +43,11 @@ export const formButtons = label => `<div class="flex justify-end gap-2 pt-2"><b
 
 // ---------- Modal ----------
 export function showModal(title, htmlContent, options = {}) {
+  const modalWidths = { "max-w-sm": "24rem", "max-w-md": "28rem", "max-w-lg": "32rem", "max-w-2xl": "42rem", "max-w-3xl": "48rem" };
+  const modalWidth = modalWidths[options.width || "max-w-lg"] || "32rem";
   document.getElementById("modalContainer").innerHTML = `
     <div class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/40 modal-fade" id="modalOverlay">
-      <div style="max-width:calc(100vw - 1.5rem)" class="bg-white dark:bg-gray-800 rounded-xl shadow-2xl w-full ${options.width || "max-w-lg"} max-h-[90vh] overflow-y-auto">
+      <div style="width:min(${modalWidth},calc(100vw - 1.5rem));max-height:90vh" class="bg-white dark:bg-gray-800 rounded-xl shadow-2xl w-full max-h-[90vh] overflow-y-auto">
         <div class="flex items-center justify-between px-5 py-3 border-b border-gray-200 dark:border-gray-700 sticky top-0 bg-white dark:bg-gray-800 z-10">
           <h3 class="text-lg font-semibold">${esc(title)}</h3>
           <button onclick="closeModal()" aria-label="Close" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 text-xl">&times;</button>
@@ -113,11 +115,12 @@ export function toggleSidebar() {
   if (sidebar.classList.contains("hidden")) {
     clearTimeout(sidebarCloseTimer);
     sidebar.classList.remove("hidden");
-    requestAnimationFrame(() => sidebar.classList.remove("-translate-x-full"));
+    void sidebar.offsetWidth;
+    sidebar.classList.remove("-translate-x-full");
     document.getElementById("sidebarOverlay").classList.remove("hidden");
   } else closeSidebar();
   const expanded = !sidebar.classList.contains("hidden") && !sidebar.classList.contains("-translate-x-full");
-  const toggle = document.getElementById("menuToggle");
+  const toggle = document.getElementById("managerMenuToggle");
   toggle?.setAttribute("aria-expanded", String(expanded));
   toggle?.setAttribute("aria-label", expanded ? "Close navigation menu" : "Open navigation menu");
 }
@@ -127,8 +130,8 @@ export function closeSidebar() {
   clearTimeout(sidebarCloseTimer);
   sidebarCloseTimer = setTimeout(() => sidebar.classList.add("hidden"), 220);
   document.getElementById("sidebarOverlay").classList.add("hidden");
-  document.getElementById("menuToggle")?.setAttribute("aria-expanded", "false");
-  document.getElementById("menuToggle")?.setAttribute("aria-label", "Open navigation menu");
+  document.getElementById("managerMenuToggle")?.setAttribute("aria-expanded", "false");
+  document.getElementById("managerMenuToggle")?.setAttribute("aria-label", "Open navigation menu");
 }
 
 // ---------- Dark mode ----------
